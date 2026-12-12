@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MilkTeation Ordering System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+            background-color: #F5E6CC;
+            color: #3B261C;
+        }
+
+        header {
+            width: 100%;
+            min-height: 80px;
+            background-color: #4B2E24;
+            color: #FFF1DC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        footer {
+            width: 100%;
+            min-height: 120px;
+            background-color: #4B2E24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav {
+            width: 85%;
+            display: flex;
+            gap: 40px;
+        }
+
+        .border {
+            width: 30%;
+            height: 50px;
+            background-color: #C68E55;
+            border: 1px solid #E6C49A;
+            text-align: center;
+            padding-top: 15px;
+        }
+
+        .border a {
+            text-decoration: none;
+            color: #FFF9F0;
+            font-weight: bold;
+        }
+
+        .border:hover {
+            background-color: #E2B77A;
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            align-items: stretch;
+        }
+
+        main {
+            width: 70%;
+            min-height: 600px;
+            padding: 30px;
+            background-color: #F5E6CC;
+            text-align: center;
+        }
+
+        iframe {
+            max-width: 100%;
+        }
+
+        aside {
+            width: 30%;
+            min-height: 600px;
+            background-color: #FFF9F0;
+            border-left: 3px solid #C6A582;
+            padding: 20px;
+            text-align: center;
+        }
+
+        aside h2 {
+            margin-bottom: 25px;
+            color: #4B2E24;
+        }
+
+        .sizeButton {
+            display: block;
+            width: 80%;
+            margin: 15px auto;
+            padding: 15px;
+            background-color: #E8D1B0;
+            color: #3B261C;
+            border: 1px solid #C6A582;
+            border-radius: 8px;
+            font-family: "Times New Roman", serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .sizeButton:hover {
+            background-color: #C68E55;
+            color: white;
+        }
+
+        #selectedOrder {
+            border-top: 2px solid #C6A582;
+            margin-top: 25px;
+            padding-top: 15px;
+        }
+
+        #selectedOrder p {
+            font-size: 18px;
+            margin: 8px;
+        }
+
+        .orderButton {
+            padding: 12px 20px;
+            background-color: #8B5E3C;
+            color: white;
+            border: 1px solid #4B2E24;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px 3px;
+        }
+
+        .orderButton:hover {
+            background-color: #C68E55;
+            color: #3B261C;
+        }
+
+        #orderList {
+            display: none;
+            margin-top: 25px;
+            border-top: 2px solid #C6A582;
+            padding-top: 15px;
+        }
+
+        .orderItem {
+            background-color: #F5E6CC;
+            border: 1px solid #C6A582;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        .orderItem p {
+            margin: 5px 0;
+        }
+
+        .removeButton {
+            padding: 7px 12px;
+            background-color: #A63D30;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .removeButton:hover {
+            background-color: #76251D;
+        }
+
+        #total {
+            color: #4B2E24;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            main, aside {
+                width: 100%;
+            }
+
+            nav {
+                gap: 10px;
+                width: 95%;
+            }
+
+            .border {
+                width: 33.33%;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+     <marquee behavior="scroll" direction="left">
+        @MILKTEATION 2026 | Sip Responsibly
+    </marquee>
+</header>
+
+<div class="container">
+
+    <main>
+        <h1>PLEASE SELECT A FLAVOR '_'</h1>
+
+        <br><br>
+
+        <iframe
+            src="default.html"
+            name="v"
+            width="100%"
+            height="450px"
+            style="border:none;">
+        </iframe>
+    </main>
+
+    <aside>
+        <h2>THESE ARE THE SIZES</h2>
+
+        <button class="sizeButton"
+            onclick="showSize('SMALL', 49)">
+            SMALL - ₱49
+        </button>
+
+        <button class="sizeButton"
+            onclick="showSize('MEDIUM', 69)">
+            MEDIUM - ₱69
+        </button>
+
+        <button class="sizeButton"
+            onclick="showSize('LARGE', 89)">
+            LARGE - ₱89
+        </button>
+
+        <div id="selectedOrder">
+            <h2>SELECTED ORDER</h2>
+
+            <p id="selectedFlavor">Flavor: None</p>
+            <p id="selectedSize">Size: None</p>
+            <p id="selectedPrice">Price: ₱0</p>
+
+            <button class="orderButton" onclick="addOrder()">
+                ADD ORDER
+            </button>
+        </div>
+
+        <button class="orderButton" onclick="viewOrder()">
+            VIEW ORDER
+        </button>
+
+        <div id="orderList">
+            <h2>YOUR ORDERS</h2>
+
+            <div id="orders">
+                No orders yet.
+            </div>
+
+            <h2 id="total">TOTAL: ₱0</h2>
+
+            <button class="orderButton" onclick="doneOrder()">
+                DONE ORDER
+            </button>
+        </div>
+    </aside>
+
+</div>
+
+<footer>
+    <nav>
+        <div class="border">
+            <a href="chocolate.html" target="v"
+               onclick="selectFlavor('CHOCOLATE')">
+                CHOCOLATE
+            </a>
+        </div>
+
+        <div class="border">
+            <a href="matcha.html" target="v"
+               onclick="selectFlavor('MATCHA')">
+                MATCHA
+            </a>
+        </div>
+
+        <div class="border">
+            <a href="caramel.html" target="v"
+               onclick="selectFlavor('CARAMEL')">
+                CARAMEL
+            </a>
+        </div>
+    </nav>
+</footer>
+
+<script>
+    let selectedFlavor = "";
+    let selectedSize = "";
+    let selectedPrice = 0;
+
+    let orders = [];
+
+    function selectFlavor(flavor) {
+        selectedFlavor = flavor;
+
+        document.getElementById("selectedFlavor").innerHTML =
+            "Flavor: " + selectedFlavor;
+    }
+
+    function showSize(size, price) {
+        selectedSize = size;
+        selectedPrice = price;
+
+        document.getElementById("selectedSize").innerHTML =
+            "Size: " + selectedSize;
+
+        document.getElementById("selectedPrice").innerHTML =
+            "Price: ₱" + selectedPrice;
+    }
+
+    function addOrder() {
+        if (selectedFlavor === "") {
+            alert("Please select a flavor first.");
+            return;
+        }
+
+        if (selectedSize === "") {
+            alert("Please select a size first.");
+            return;
+        }
+
+        let order = {
+            flavor: selectedFlavor,
+            size: selectedSize,
+            price: selectedPrice
+        };
+
+        orders.push(order);
+
+        displayOrders();
+
+        alert("Order added successfully!");
+    }
+
+    function viewOrder() {
+        let orderList = document.getElementById("orderList");
+
+        if (orderList.style.display === "block") {
+            orderList.style.display = "none";
+        } else {
+            orderList.style.display = "block";
+            displayOrders();
+        }
+    }
+
+    function displayOrders() {
+        let orderHTML = "";
+        let total = 0;
+
+        for (let i = 0; i < orders.length; i++) {
+            total += orders[i].price;
+
+            orderHTML += `
+                <div class="orderItem">
+                    <p><strong>${i + 1}. ${orders[i].flavor}</strong></p>
+                    <p>Size: ${orders[i].size}</p>
+                    <p>Price: ₱${orders[i].price}</p>
+
+                    <button class="removeButton"
+                        onclick="removeOrder(${i})">
+                        REMOVE ORDER
+                    </button>
+                </div>
+            `;
+        }
+
+        if (orders.length === 0) {
+            orderHTML = "<p>No orders yet.</p>";
+        }
+
+        document.getElementById("orders").innerHTML = orderHTML;
+
+        document.getElementById("total").innerHTML =
+            "TOTAL: ₱" + total;
+    }
+
+    function removeOrder(index) {
+        let confirmRemove = confirm(
+            "Are you sure you want to remove this order?"
+        );
+
+        if (confirmRemove) {
+            orders.splice(index, 1);
+            displayOrders();
+        }
+    }
+
+    function doneOrder() {
+        if (orders.length === 0) {
+            alert("Please add an order first.");
+            return;
+        }
+
+        let summary = "ORDER COMPLETE!\n\n";
+        let total = 0;
+
+        for (let i = 0; i < orders.length; i++) {
+            summary +=
+                (i + 1) + ". " +
+                orders[i].flavor + " - " +
+                orders[i].size + " - ₱" +
+                orders[i].price + "\n";
+
+            total += orders[i].price;
+        }
+
+        summary += "\nTOTAL: ₱" + total;
+
+        alert(summary);
+
+        orders = [];
+        displayOrders();
+
+        selectedFlavor = "";
+        selectedSize = "";
+        selectedPrice = 0;
+
+        document.getElementById("selectedFlavor").innerHTML =
+            "Flavor: None";
+
+        document.getElementById("selectedSize").innerHTML =
+            "Size: None";
+
+        document.getElementById("selectedPrice").innerHTML =
+            "Price: ₱0";
+
+        document.getElementById("orderList").style.display = "none";
+
+        document.querySelector('iframe[name="v"]').src = "default.html";
+
+        alert("Thank you for ordering at MilkTeation!");
+    }
+</script>
+
+</body>
+</html>
